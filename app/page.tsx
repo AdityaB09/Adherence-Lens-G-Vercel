@@ -29,8 +29,9 @@ export default function DashboardPage() {
     setLoading(true);
     try {
       const res = await fetch(`${API_BASE}/patients`);
+      if (!res.ok) throw new Error(`Patients request failed: ${res.status}`);
       const data = await res.json();
-      setPatients(data);
+      setPatients(Array.isArray(data) ? data : []);
     } catch (e) {
       console.error(e);
     } finally {

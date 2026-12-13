@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </p>
             </div>
           </header>
-          <EngineConnection/>{children}
+          <EngineConnection>{children}</EngineConnection>
         </div>
       </body>
     </html>
